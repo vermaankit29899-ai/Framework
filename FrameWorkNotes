@@ -1,0 +1,90 @@
+Day-47
+Page Object model
+-----------------
+Test case
+---------
+locators
+test methods ----code---validations+Actions
+
+2 approaches to create page object classes
+------------------------------------------
+1) without using PageFactory
+2) using PageFactory
+
+
+WebElement usertxt = driver.findElement(By.xpath("//input[@placeholder='Username']"));
+
+By loc = By.xpath("//input[@placeholder='Username']");
+driver.findElement(loc).sendKeys("xyz")
+
+-------------------------------------------------------------------------------------------
+Day - 48
+
+Automation Framework
+we organize automation project files/folders in structured manner.
+
+Objectives
+----------
+1) Re-usability
+2) Maintainability
+3) Readability
+
+Types of frameworks
+-------------------
+1) Built-in
+  Ex: testng, junit, cucumber, robot etc..
+
+2) customized(user defined)
+  modular framework, data driven, keyword driven, hybrid driven etc..
+
+
+Phases/stages
+1) Analysing AUT
+  - Number of pages
+  - what are all elements / how / type
+  - what to automate / what we cannot automate
+
+2) choose test cases for automation
+  100 Test cases ----- 90 automatable 10 cannot automate
+  100% automation
+
+  1) sanity test cases - P1
+  2) data driven test cases/re-tests - P2
+  3) Regression test cases - P3
+  4) Any other cases - P4
+
+3) Design & Development of framework
+4) Execution - local, remotely
+5) Maintenance
+
+
+E-commerce domain
+1) Frontend operations (customers/users)
+  - register an account
+  - login
+  - search for the product
+  - add/edit/delete products from cart
+  - order products
+  - reviews
+  etc....
+
+2) Backend operations (admins/backend teams)
+
+-----------------------------------------------------------------------------------------------------
+FrameWork
+
+In our Project we used hybrid framework developed using Maven and TestNG
+with Java as a core programming language.
+
+We followed Page Object Model design pattern,that means every web page in application
+is having corresponding page object class.
+
+We had a base class that contains all reusable methods like a browser setup, tear down methods,
+reporting, and logging setup.
+
+For reporting, we used Extent Reports to generate HTML reports,
+For logging, we used Log4j to see the runtime logs.
+For test data management, we used Excel and property files using Apache POI library.
+For version control, we used Git. And, we integrated CI/CD pipeline using Jenkins.
+
+Also, I used an AI tool, GitHub Copilot, to speed up our coding process
